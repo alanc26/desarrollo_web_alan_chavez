@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Adóptame!</title>
+    <link rel="stylesheet" type="text/css" href="./styles.css">
+</head>
+
+<body>
+<div>
+    <h1>
+    Listado de avisos de adopción
+    </h1>
+</div>
+
+
+<div class="publicaciones">
+  <table id="tabla">
+            <thead>
+                <tr>
+                    <th>Fecha publicación</th>
+                    <th>Fecha de entrega</th>
+                    <th>Comuna</th>
+                    <th>Sector</th>
+                    <th>Cantidad Tipo<br>Edad</th>
+                    <th>Nombre contacto</th>
+                    <th>Total fotos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr onclick="window.location.href='./listado_detalle.html';">
+                    <td>2025-08-19 19:20</td>
+                    <td>2025-08-24 18:00</td>
+                    <td>Santiago</td>
+                    <td>Parque Ohiggins</td>
+                    <td>3 gatos<br>1 mes</td>
+                    <td>Fernando Fernandez</td>
+                    <td>2</td>
+                </tr>
+                <tr onclick="window.location.href='./listado_detalle.html';">
+                    <td>2025-08-15 23:33</td>
+                    <td>2025-08-16 16:30</td>
+                    <td>Quilicura</td>
+                    <td>Metro plaza Quilicura</td>
+                    <td>1 perro<br>4 meses</td>
+                    <td>Gonzalo Gonzalez</td>
+                    <td>1</td>
+                </tr>
+                <tr onclick="window.location.href='./listado_detalle.html';">
+                    <td>2025-08-11 14:30</td>
+                    <td>2025-08-20 21:30</td>
+                    <td>Las Condes</td>
+                    <td>MUT</td>
+                    <td>1 gato<br>6 meses</td>
+                    <td>Martin Martinez</td>
+                    <td>3</td>
+                </tr>
+                <tr onclick="window.location.href='./listado_detalle.html';">
+                    <td>2022-08-03 12:00</td>
+                    <td>2022-08-04 12:00</td>
+                    <td>Santiago</td>
+                    <td>Franklin</td>
+                    <td>1 perro<br>8 meses</td>
+                    <td>Rodrigo Rodriguez</td>
+                    <td>1</td>
+                </tr>
+                <tr onclick="window.location.href='./listado_detalle.html';">
+                    <td>2025-07-27 21:00</td>
+                    <td>2025-08-01 20:00</td>
+                    <td>Santiago</td>
+                    <td>Lastarria</td>
+                    <td>1 gato<br>3 meses</td>
+                    <td>Hernan Hernandez</td>
+                    <td>2</td>
+                </tr>
+    </table>
+</div>
+
+    <div class="fila-botones">
+        <button id="goback-btn" type="button">Volver al<br>inicio</button>
+    </div>
+
+
+    <script src="./js/listado.js"></script>
+
+</body>
+</html>

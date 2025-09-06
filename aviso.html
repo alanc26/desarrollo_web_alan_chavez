@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Adóptame!</title>
+    <link rel="stylesheet" type="text/css" href="./styles.css">
+</head>
+
+<body>
+    <h1>Agregar aviso de adopción</h1>
+    <div class="main-container">
+        <div id="val-box" hidden>
+            <h2 id="val-msg"></h2>
+            <ul id="val-list"></ul>
+        </div>
+        <form name="myForm" method="post" enctype="multipart/form-data">
+            <fieldset>
+                <legend>¿Dónde?:</legend><br>
+                <label for="region">Región:</label><br>
+                <select name="region" id="region" required>
+                    <option value="">Seleccione una región</option>
+                </select><br><br>   
+
+                <label for="comuna">Comuna:</label><br>
+                <select name="comuna" id="comuna" required>
+                    <option value="">Seleccione una comuna</option>
+                </select><br><br>
+
+                <label for="sector">Sector:</label><br>
+                <input type="text" id="sector" name="sector" maxlength="100">
+            </fieldset>
+            <br><br>
+            <fieldset>
+                <legend>¿Contacto de esta publicación?:</legend><br>
+                <label for="nombre">Nombre:</label><br>
+                <input type="text" id="nombre" name="nombre" required><br><br>
+
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" required><br><br>
+
+                <label for="celular">Numero de celular:</label><br>
+                <input type="tel" id="celular" name="celular"><br><br>
+                
+                <div id="contacto-container">
+                    <div class="contacto-group">
+                        <label for="contacto">Contactar por:</label><br>
+                        <select name="contacto" id="contacto" class="contacto">
+                            <option value="">Seleccione un metodo de contacto</option>
+                        </select> 
+                        <button class="add-btn" type="button" id="add-btn">+</button>
+
+                        <label for="url" style="display: none;"><br>ID o URL</label>
+                        <input name="url" id="url" class="url" style="display: none;"><br>
+                    </div>
+                </div>
+
+            </fieldset>
+            <br><br>
+            <fieldset>
+                <legend>¿Qué mascota ofrece en adopción?:</legend><br>
+                <label>Tipo:</label><br>
+                <input type="radio" id="perro" name="mascota" value="perro">
+                <label for="perro">Perro</label><br>
+                <input type="radio" id="gato" name="mascota" value="gato">
+                <label for="gato">Gato</label><br><br>
+
+                <label for="cantidad">Cantidad:</label><br>
+                <input type="number" id="cantidad" name="cantidad" required><br><br>
+
+                <label for="edad">Edad:</label><br>
+                <input type="number" id="edad" name="edad" required><br><br>
+
+
+                <label>Unidad medida edad:</label><br>
+                <input type="radio" id="meses" name="medida" value="meses">
+                <label for="perro">Meses</label><br>
+                <input type="radio" id="años" name="medida" value="años">
+                <label for="gato">Años</label><br><br>
+
+                <label for="fecha">Fecha disponible para entrega:</label><br>
+                <input type="datetime-local" id="fecha" name="fecha" required><br><br>
+
+                <label for="descripcion">Descripción:</label><br>
+                <textarea id="descripcion" name="descripcion" rows="4" cols="50"></textarea><br><br>
+
+                <div id="foto-container">
+                    <div class="foto-group">
+                        <label for="foto">Foto:</label><br>
+                        <input type="file" id="foto" name="foto" required>
+                        <button class="foto-btn" type="button" id="foto-btn">+</button>                        
+                    </div>
+                    <br>
+                </div>
+            </fieldset>        
+
+            <br>
+            <div class="fila-botones">
+            <button id="submit-btn" type="button">Agregar este<br>aviso de adopción</button>
+            </div>
+        </form>
+    </div>
+    <script src="./js/seleccionContacto.js"></script>
+    <script src="./js/foto.js"></script>
+    <script src="./js/region_comuna.js"></script>
+    <script src="./js/validation.js"></script>
+
+</body>
+</html>
