@@ -15,7 +15,7 @@ app = Flask(__name__)
 
 app.secret_key = "s3cr3t_k3y"
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
-# app.config['MAX_CONTENT_LENGTH'] = 16 * 1000 * 1000
+app.config['MAX_CONTENT_LENGTH'] = 32 * 1000 * 1000
 
 
 # --- Routes ---
