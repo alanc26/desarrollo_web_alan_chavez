@@ -5,13 +5,13 @@ const estadisticas = document.getElementById("estadisticas-btn");
 
 // funciones que controlan la navegacion de la pagina de inicio
 const goaviso = () => {
-    window.location.href = "aviso.html";
+    window.location.href = "aviso";
 }
 const golistado = () => {
-    window.location.href = "listado.html";
+    window.location.href = "listado";
 }
 const goestadisticas = () => {
-    window.location.href = "estadisticas.html";
+    window.location.href = "estadisticas";
 }
 
 // eventos de clicks de boton en la pagina de inicio, llaman a su respectiva funcion para permetir la navegacion

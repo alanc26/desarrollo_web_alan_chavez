@@ -1,0 +1,38 @@
+{% extends 'adopciones/base.html' %}
+{% block title %} Estadisticas {% endblock %}
+{% block css %}
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="{{ url_for('static', filename='css/styles.css')}}"
+/>
+{% endblock %}
+{% block content %}
+
+<div>
+    <h1>
+    Estadisticas
+    </h1>
+</div>
+
+<div class="publicaciones">
+    <img src="{{ url_for('static', filename='img/chart1.png') }}" alt="grafico1" class="chart-img"><br>
+    <img src="{{ url_for('static', filename='img/chart2.png') }}" alt="grafico2" class="chart-img">
+    <img src="{{ url_for('static', filename='img/chart3.png') }}" alt="grafico3" class="chart-img">
+</div>
+
+<br>
+<br>
+
+<div>
+    <div class="fila-botones">
+        <button id="goinicio-btn" type="button">Volver al<br>inicio</button>
+    </div>
+</div>
+{% endblock %}
+{% block javascript %}
+<script src="{{ url_for('static', filename='js/estadisticas.js') }}"></script>
+{% endblock %}
+
+
+

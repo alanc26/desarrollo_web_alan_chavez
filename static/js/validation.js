@@ -325,7 +325,7 @@ const validateForm = () => {
       //volvemos al inicio
       submitButton.innerText = "Volver al\ninicio";
       submitButton.addEventListener("click", () => {
-        window.location.href = "index.html";
+        myForm.submit();
       });
       
     });

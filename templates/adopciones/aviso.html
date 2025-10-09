@@ -1,11 +1,14 @@
-<!DOCTYPE html>
-<html>
-<head>
-	<title>Adóptame!</title>
-    <link rel="stylesheet" type="text/css" href="./styles.css">
-</head>
+{% extends 'adopciones/base.html' %}
+{% block title %} Aviso {% endblock %}
+{% block css %}
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="{{ url_for('static', filename='css/styles.css')}}"
+/>
+{% endblock %}
+{% block content %}
 
-<body>
     <h1>Agregar aviso de adopción</h1>
     <div class="main-container">
         <div id="val-box" hidden>
@@ -21,7 +24,7 @@
                 </select><br><br>   
 
                 <label for="comuna">Comuna:</label><br>
-                <select name="comuna" id="comuna" required>
+                <select name="comuna_id" id="comuna" required>
                     <option value="">Seleccione una comuna</option>
                 </select><br><br>
 
@@ -71,10 +74,10 @@
 
 
                 <label>Unidad medida edad:</label><br>
-                <input type="radio" id="meses" name="medida" value="meses">
-                <label for="perro">Meses</label><br>
-                <input type="radio" id="años" name="medida" value="años">
-                <label for="gato">Años</label><br><br>
+                <input type="radio" id="meses" name="medida" value="m">
+                <label for="meses">Meses</label><br>
+                <input type="radio" id="años" name="medida" value="a">
+                <label for="años">Años</label><br><br>
 
                 <label for="fecha">Fecha disponible para entrega:</label><br>
                 <input type="datetime-local" id="fecha" name="fecha" required><br><br>
@@ -98,10 +101,12 @@
             </div>
         </form>
     </div>
-    <script src="./js/seleccionContacto.js"></script>
-    <script src="./js/foto.js"></script>
-    <script src="./js/region_comuna.js"></script>
-    <script src="./js/validation.js"></script>
 
-</body>
-</html>
+{% endblock %}
+{% block javascript %}
+<script src="{{ url_for('static', filename='js/seleccionContacto.js') }}"></script>
+<script src="{{ url_for('static', filename='js/foto.js') }}"></script>
+<script src="{{ url_for('static', filename='js/region_comuna.js') }}"></script>
+<script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+{% endblock %}
+

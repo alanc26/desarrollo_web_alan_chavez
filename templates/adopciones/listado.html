@@ -1,0 +1,70 @@
+{% extends 'adopciones/base.html' %}
+{% block title %} Listado {% endblock %}
+{% block css %}
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="{{ url_for('static', filename='css/styles.css')}}"
+/>
+{% endblock %}
+{% block content %}
+
+<div>
+    <h1>
+    Listado de avisos de adopción
+    </h1>
+</div>
+
+
+<div class="publicaciones">
+  <table id="tabla">
+            <thead>
+                <tr>
+                    <th>Fecha publicación</th>
+                    <th>Fecha de entrega</th>
+                    <th>Comuna</th>
+                    <th>Sector</th>
+                    <th>Cantidad Tipo<br>Edad</th>
+                    <th>Nombre contacto</th>
+                    <th>Total fotos</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for aviso in data %}
+                <tr class="fila-aviso" data-id="{{ aviso.id }}" data-page="{{ pagina }}">
+                    <td>{{ aviso.fecha }}</td>
+                    <td>{{ aviso.fecha_entrega }}</td>
+                    <td>{{ aviso.comuna }}</td>
+                    <td>{{ aviso.sector or '-' }}</td>
+                    <td>{{ aviso.tipo}}</td>
+                    <td>{{ aviso.nombre_contacto }}</td>
+                    <td>{{ aviso.ruta_archivo }}</td>
+                    
+                </tr>
+                {% endfor %}
+    </table>
+</div>
+
+<div class="pagination">
+    {% if pagina > 1 %}
+        <a href="{{ url_for('listado', pagina=pagina-1) }}">« Anterior</a>
+    {% endif %}
+
+    Página {{ pagina }} de {{ total_paginas }}
+
+    {% if pagina < total_paginas %}
+        <a href="{{ url_for('listado', pagina=pagina+1) }}">Siguiente »</a>
+    {% endif %}
+</div>
+
+<div class="fila-botones">
+    <button id="goback-btn" type="button">Volver al<br>inicio</button>
+</div>
+
+
+
+
+{% endblock %}
+{% block javascript %}
+<script src="{{ url_for('static', filename='js/listado.js') }}"></script>
+{% endblock %}

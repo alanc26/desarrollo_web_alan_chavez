@@ -1,0 +1,47 @@
+{% extends 'adopciones/base.html' %}
+{% block title %} Detalle {% endblock %}
+{% block css %}
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="{{ url_for('static', filename='css/styles.css')}}"
+/>
+{% endblock %}
+{% block content %}
+
+<div>
+    <h1>
+    Detalle aviso de adopcion:
+    </h1>
+</div>
+
+<div class="modal-content">
+    <strong>Fecha de Publicación:</strong> {{ aviso.fecha }}<br>
+    <strong>Fecha de Entrega:</strong> {{ aviso.fecha_entrega }}<br>
+    <strong>Comuna:</strong> {{ aviso.comuna }}<br>
+    <strong>Sector:</strong> {{ aviso.sector or '-' }}<br>
+    <strong>Cantidad Tipo Edad:</strong> {{ aviso.tipo }}<br>
+    <strong>Nombre de contacto:</strong> {{ aviso.nombre_contacto }}<br>
+    <strong>Cantidad de fotos:</strong> {{ aviso.imagenes|length }}<br><br>
+    <br>
+
+    <strong>Fotos:</strong><br>
+    {% for img in aviso.imagenes %}
+      <img src="/{{ img }}" alt="Foto de adopción" class="detalle-img">
+    {% endfor %}
+</div>
+
+<div class="fila-botones">
+    <button id="goback-btn" type="button" data-page="{{ pagina }}">Volver al<br>listado</button>
+    <button id="goinicio-btn" type="button">Volver al<br>inicio</button>
+</div>
+
+<div id="visor" class="visor">
+    <button id="cerrar" style="position:absolute; top:10px; right:10px;">Cerrar</button>
+        
+</div>
+
+{% endblock %}
+{% block javascript %}
+<script src="{{ url_for('static', filename='js/ampliacionFoto.js') }}"></script>
+{% endblock %}

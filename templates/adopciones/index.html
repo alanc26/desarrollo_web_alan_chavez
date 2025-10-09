@@ -1,0 +1,65 @@
+{% extends 'adopciones/base.html' %}
+{% block title %} Adopciones {% endblock %}
+{% block css %}
+<link
+  rel="stylesheet"
+  type="text/css"
+  href="{{ url_for('static', filename='css/styles.css')}}"
+/>
+{% endblock %}
+{% block content %}
+
+<div>
+    <h1>
+    Listado de avisos de adopción
+    </h1>
+</div>
+
+<div>
+    <div class="fila-botones">
+        <button id="aviso-btn" type="button">Agregar aviso<br>de adopción</button>
+        <button id="ver-btn" type="button">Ver listado de<br>adopciones</button>
+    </div>
+    <div class="fila-botones">
+        <button id="estadisticas-btn" type="button">Estadísticas</button>
+    </div>
+</div>
+
+
+<div class="publicaciones">
+ <h2>Ultimas publicaciones:</h2>
+  <table id="tabla">
+            <thead>
+                <tr>
+                    <th>Fecha publicación</th>
+                    <th>Comuna</th>
+                    <th>Sector</th>
+                    <th>Cantidad Tipo<br>Edad</th>
+                    <th>Foto</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for aviso in data %}
+                <tr>
+                    <td>{{ aviso.fecha }}</td>
+                    <td>{{ aviso.comuna }}</td>
+                    <td>{{ aviso.sector or '-' }}</td>
+                    <td>{{ aviso.tipo}}</td>
+                    <td style="white-space: pre-line;">
+                        {% if aviso.ruta_archivo %}
+                        <img src="{{ aviso.ruta_archivo }}" alt="{{ aviso.tipo }}" class="tabla-img">
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+    </table>
+</div>
+
+{% endblock %}
+{% block javascript %}
+<script src="{{ url_for('static', filename='js/indexbtn.js') }}"></script>
+{% endblock %}
+
