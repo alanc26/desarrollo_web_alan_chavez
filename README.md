@@ -1,3 +1,16 @@
+# Tarea 3 - Desarrollo Web - Alan Chavez
+
+## Descripción
+Esta tarea incluye la implementación de los graficos de estadisticas y la opcion de agregar comentarios en el detalle de los avisos de adopcion.
+
+## Decisiones tomadas
+- se opto por usar highcharts en los graficos, este generaba muchos errores de validacion de https://validator.w3.org por lo que se opto por ocupar una version antigua (version 9.3.3) esta version no genera estos errores de validacion.
+- se mantuvo el diseño original de la tarea 2
+- las funciones que consultan la db se crearon en db.py usando sql alchemy
+
+## importante
+- se debe crear la tabla  de comentarios nueva incorporada en tabla-comentario.sql
+
 # Tarea 2 - Desarrollo Web - Alan Chavez
 
 ## Descripción

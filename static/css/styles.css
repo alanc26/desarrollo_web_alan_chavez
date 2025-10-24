@@ -183,3 +183,14 @@ tbody tr:hover {
   height: 480px;  
   border-radius: 6px;
 }
+
+.graficos{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grafico-inferior {
+    display: flex;
+    gap: 20px; 
+}

@@ -1,5 +1,5 @@
-from flask import Flask, request, render_template, redirect, url_for, session, flash
-from utils.validations import  validateData, validateContacto, validateFoto
+from flask import Flask, request, render_template, redirect, url_for, session, flash, jsonify
+from utils.validations import  validateData, validateContacto, validateFoto, validate_comment
 from database import db
 from werkzeug.utils import secure_filename
 import hashlib
@@ -64,6 +64,53 @@ def index():
 @app.route('/estadisticas')
 def estadisticas():
     return render_template('adopciones/estadisticas.html')
+
+@app.route('/datos_1', methods=["GET"])
+def datos_1():
+    data = db.get_usuarios_por_dia()
+    return jsonify(data)
+
+@app.route('/datos_2', methods=["GET"])
+def datos_2():
+    data = db.get_avisos_por_mascota()
+    return jsonify(data)
+
+@app.route('/datos_3', methods=["GET"])
+def datos_3():
+    data = db.get_avisos_por_mes() 
+    return jsonify(data)
+
+@app.route("/agregar_comentario/<int:aviso_id>", methods=["POST"])
+def agregar_comentario(aviso_id):
+    data = request.get_json()
+
+    nombre = data.get("nombre", "").strip()
+    texto = data.get("texto", "").strip()
+    fecha_comentario = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+    if validate_comment(nombre,texto):
+        
+        db.insertar_comentario(nombre,texto,fecha_comentario,aviso_id)
+
+        return jsonify({
+            "ok": True,
+            "nombre": nombre,
+            "texto": texto,
+            "fecha": fecha_comentario
+        })
+    else:
+        return jsonify({
+            "ok": False,
+            "error": "Error en la validación desde el servidor"
+        })
+
+@app.route("/comentarios/<int:aviso_id>")
+def comentarios(aviso_id):
+
+    data = db.get_comentarios(aviso_id)
+
+    return jsonify(data)
+
 
 @app.route('/listado', methods=["GET"])
 def listado():

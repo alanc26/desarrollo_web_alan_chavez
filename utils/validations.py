@@ -108,4 +108,14 @@ def validateFoto(fotos):
             return False
     return True
     
+##Para validar los comentarios
+def validate_comment_name(name):
+    lengthValid = len(name.strip())  >= 3 and len(name.strip())  <= 80
+    return lengthValid
 
+def validate_comment_text(text):
+    lengthValid = len(text.strip())  >= 5
+    return lengthValid
+
+def validate_comment(name,text):
+    return validate_comment_name(name) and validate_comment_text(text)

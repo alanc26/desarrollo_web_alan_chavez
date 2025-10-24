@@ -29,7 +29,36 @@
     {% for img in aviso.imagenes %}
       <img src="/{{ img }}" alt="Foto de adopción" class="detalle-img">
     {% endfor %}
+
+    <hr>
+
+    <h2>Comentarios:</h2>
+    <div id="comentarios-container">
+        Cargando comentarios...
+    </div>
+
+    <hr>
+
+    <h2>Agregar comentario:</h2>
+
+    <form id="form-comentario">
+
+        <label><strong>Nombre:</strong></label><br>
+        <input type="text" id="nombre" minlength="3" maxlength="80" required><br><br>
+
+        <label><strong>Comentario:</strong></label><br>
+        <textarea id="texto" rows="4" cols="50" minlength="5" maxlength="200" required></textarea><br><br>
+
+        <button id="btn-comentario" type="button">Agregar comentario</button>
+    </form>
+
+    <p id="msj-error" style="color:red;"></p>
+
 </div>
+
+
+
+
 
 <div class="fila-botones">
     <button id="goback-btn" type="button" data-page="{{ pagina }}">Volver al<br>listado</button>
@@ -43,5 +72,9 @@
 
 {% endblock %}
 {% block javascript %}
+<script>
+    const avisoId = "{{ aviso.id }}"; 
+</script>
 <script src="{{ url_for('static', filename='js/ampliacionFoto.js') }}"></script>
+<script src="{{ url_for('static', filename='js/comentario.js') }}"></script>
 {% endblock %}

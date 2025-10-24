@@ -1,5 +1,6 @@
-from sqlalchemy import create_engine, Column, Integer, String
+from sqlalchemy import create_engine, Column, Integer, String, func
 from sqlalchemy.orm import declarative_base, sessionmaker
+
 
 import pymysql
 import json
@@ -29,6 +30,7 @@ Aviso = Base.classes.aviso_adopcion
 Foto = Base.classes.foto
 Comuna = Base.classes.comuna
 Contacto = Base.classes.contactar_por
+Comentario = Base.classes.comentario
 
 ## Funciones SQL alchemy para consultar la DB
 def get_avisos_alchemy(page_size):
@@ -70,4 +72,78 @@ def insertar_contacto(aviso_id, nombre_contacto, identificador):
     session.add(nuevo_contacto)
     session.commit()
 
+def insertar_comentario(nombre, texto, fecha, aviso_id):
+    nuevo_comentario = Comentario(nombre=nombre,
+                                  texto=texto,
+                                  fecha=fecha,
+                                  aviso_id=aviso_id)
+    session.add(nuevo_comentario)
+    session.commit()
 
+# Funciones para consultar la DB y graficar
+def get_usuarios_por_dia():
+    with Session() as session:
+        resultados = (
+            session.query(func.date(Aviso.fecha_ingreso).label("fecha"),
+                          func.count(Aviso.id).label("cantidad"))
+            .group_by(func.date(Aviso.fecha_ingreso))
+            .order_by(func.date(Aviso.fecha_ingreso))
+            .all()
+        )
+
+        data = {
+            "fechas": [str(r.fecha) for r in resultados],
+            "cantidades": [r.cantidad for r in resultados],
+        }
+        return data
+
+def get_avisos_por_mascota():
+    with Session() as session:
+        resultados = (
+            session.query(Aviso.tipo,
+                          func.count(Aviso.id).label("cantidad"))
+            .group_by(Aviso.tipo)
+            .all()
+        )
+        data = []
+        for r in resultados:
+            data.append({"name": r.tipo.capitalize(), "y": r.cantidad})
+        return data
+
+def get_avisos_por_mes():
+    with Session() as session:
+        resultados = (
+            session.query(func.date_format(Aviso.fecha_ingreso, "%m").label("mes"),
+                          Aviso.tipo,
+                          func.count(Aviso.id).label("cantidad"))
+            .group_by("mes", Aviso.tipo)
+            .order_by("mes")
+            .all()
+        )
+
+        data_dict = {}
+        for r in resultados:
+            if r.mes not in data_dict:
+                data_dict[r.mes] = {}
+            data_dict[r.mes][r.tipo] = r.cantidad
+
+        data_list = []
+        for mes, valores in data_dict.items():
+            entry = {"mes": mes}
+            entry.update(valores) 
+            data_list.append(entry)
+
+        return data_list
+    
+def get_comentarios(aviso_id):
+    comentarios = (
+        session.query(Comentario)
+        .filter(Comentario.aviso_id == aviso_id)
+        .order_by(Comentario.fecha.desc())
+        .all()
+    )
+    data = []
+    for c in comentarios:
+        data.append({"nombre": c.nombre, "texto": c.texto, "fecha": c.fecha.strftime("%Y-%m-%d %H:%M")})
+
+    return data

@@ -15,10 +15,15 @@
     </h1>
 </div>
 
-<div class="publicaciones">
-    <img src="{{ url_for('static', filename='img/chart1.png') }}" alt="grafico1" class="chart-img"><br>
-    <img src="{{ url_for('static', filename='img/chart2.png') }}" alt="grafico2" class="chart-img">
-    <img src="{{ url_for('static', filename='img/chart3.png') }}" alt="grafico3" class="chart-img">
+<div class="graficos">
+    <div id="grafico1" class="chart-img" style="margin-bottom: 20px;"></div>
+
+    <div class="grafico-inferior">
+        <div id="grafico2" class="chart-img" ></div>
+
+        <div id="grafico3" class="chart-img" ></div>
+    </div>
+
 </div>
 
 <br>
@@ -31,6 +36,7 @@
 </div>
 {% endblock %}
 {% block javascript %}
+<script src="https://code.highcharts.com/9.3.3/highcharts.js"></script>
 <script src="{{ url_for('static', filename='js/estadisticas.js') }}"></script>
 {% endblock %}
 
